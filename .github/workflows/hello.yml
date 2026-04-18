@@ -1,0 +1,20 @@
+name: hello
+
+# Run on trigger
+on:
+  push:
+    branches: [main]
+
+jobs:
+  # Job name
+  greet:
+    # GitHub runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say hello to user
+        run: echo "hello world"
+
+      - name: Say hello to username
+        run: echo "hello ${{ github.actor }}"
+        
